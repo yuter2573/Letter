@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Senorita 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f7c5c5;
+    --rose: #e89898;
+    --deep-rose: #c97070;
+    --petal: #fce4ec;
+    --cream: #fff8f0;
+    --warm-white: #fffaf6;
+    --gold: #d4a96a;
+    --gold-light: #f0d9b0;
+    --leather-dark: #5c3317;
+    --leather-mid: #7a4928;
+    --leather-light: #9b6040;
+    --leather-shine: #c08060;
+    --ink: #3d2314;
+    --ink-soft: #6b4535;
+    --page-line: #f0dbd0;
+    --pink-soft: #fdf0f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #fce4ec 60%, #fff0f5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+    padding: 20px;
+  }
+
+  /* Floating petals background */
+  .petals-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .petal {
+    position: absolute;
+    width: 12px;
+    height: 16px;
+    background: radial-gradient(ellipse, #ffb3c6 0%, #ff8fab 100%);
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  .title-area {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 10;
+  }
+  .title-area h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--deep-rose);
+    text-shadow: 0 2px 8px rgba(200,100,100,0.15);
+    letter-spacing: 1px;
+  }
+  .title-area p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+
+  /* Book container */
+  .book-scene {
+    perspective: 2000px;
+    position: relative;
+    z-index: 10;
+    width: min(700px, 95vw);
+  }
+
+  .book {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transform-style: preserve-3d;
+  }
+
+  /* The diary itself */
+  .diary {
+    position: relative;
+    width: min(600px, 92vw);
+    min-height: 420px;
+    border-radius: 4px 18px 18px 4px;
+    box-shadow:
+      -8px 0 20px rgba(92,51,23,0.4),
+      0 20px 60px rgba(92,51,23,0.3),
+      inset 0 0 30px rgba(255,255,255,0.05);
+    background: var(--leather-mid);
+    overflow: hidden;
+  }
+
+  /* COVER PAGE */
+  .cover-page {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: 4px 18px 18px 4px;
+    background:
+      /* Leather grain texture via repeating gradients */
+      repeating-linear-gradient(
+        92deg,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,0.03) 3px,
+        rgba(0,0,0,0.03) 4px
+      ),
+      repeating-linear-gradient(
+        178deg,
+        transparent,
+        transparent 8px,
+        rgba(0,0,0,0.02) 8px,
+        rgba(0,0,0,0.02) 9px
+      ),
+      linear-gradient(135deg,
+        #6b3318 0%,
+        #7a4422 10%,
+        #8b5230 20%,
+        #7a4422 30%,
+        #6b3318 40%,
+        #7d4828 50%,
+        #8b5230 60%,
+        #7a4422 70%,
+        #6b3318 80%,
+        #7d4828 90%,
+        #6b3318 100%
+      );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1.000);
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  .cover-page.flipped {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+  }
+
+  /* Leather highlight */
+  .cover-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      rgba(255,255,255,0.12) 0%,
+      rgba(255,255,255,0.05) 30%,
+      transparent 60%,
+      rgba(0,0,0,0.1) 100%
+    );
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Leather stitching border */
+  .cover-page::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 2px dashed rgba(255,200,150,0.35);
+    border-radius: 3px 14px 14px 3px;
+    pointer-events: none;
+  }
+
+  /* Spine crease */
+  .spine-crease {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    background: linear-gradient(to right,
+      rgba(0,0,0,0.35) 0%,
+      rgba(0,0,0,0.15) 40%,
+      transparent 100%
+    );
+    border-radius: 4px 0 0 4px;
+    pointer-events: none;
+  }
+
+  .cover-content {
+    text-align: center;
+    padding: 40px 50px;
+    position: relative;
+  }
+
+  .cover-rose-top {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    animation: floatRose 3s ease-in-out infinite;
+  }
+  @keyframes floatRose {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-6px) rotate(5deg); }
+  }
+
+  .cover-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: #f0d5b8;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4), 0 0 30px rgba(240,180,100,0.3);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: rgba(240,210,170,0.75);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .cover-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #d4a96a, transparent);
+    margin: 0 auto 20px;
+  }
+
+  .cover-lock {
+    width: 54px;
+    height: 54px;
+    border: 2.5px solid rgba(212,169,106,0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    background: rgba(0,0,0,0.2);
+    box-shadow: 0 0 15px rgba(212,169,106,0.2);
+  }
+  .cover-lock svg { width: 24px; height: 24px; fill: #d4a96a; }
+
+  .cover-click-hint {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    color: rgba(240,210,170,0.65);
+    animation: pulse 2s ease-in-out infinite;
+    letter-spacing: 0.5px;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 0.65; }
+    50% { opacity: 1; }
+  }
+
+  /* INNER PAGES */
+  .pages-container {
+    position: relative;
+    min-height: 420px;
+    background: var(--warm-white);
+    border-radius: 4px 18px 18px 4px;
+    overflow: hidden;
+  }
+
+  .page {
+    display: none;
+    padding: 40px 48px 40px 56px;
+    min-height: 420px;
+    position: relative;
+    background: var(--warm-white);
+    animation: pageReveal 0.5s ease;
+  }
+  .page.active { display: block; }
+
+  @keyframes pageReveal {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Ruled lines background */
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      var(--page-line) 31px,
+      var(--page-line) 32px
+    );
+    background-position: 0 60px;
+    pointer-events: none;
+  }
+
+  /* Red margin line */
+  .page::after {
+    content: '';
+    position: absolute;
+    left: 42px;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: rgba(255,180,180,0.5);
+    pointer-events: none;
+  }
+
+  /* First page special - no margin line */
+  .page-first::after { display: none; }
+  .page-first::before { display: none; }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid rgba(220,160,160,0.3);
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    color: var(--rose);
+  }
+
+  .page-number {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: #c8a0a0;
+  }
+
+  .page-deco {
+    font-size: 1.2rem;
+  }
+
+  .letter-content {
+    font-family: 'Lora', serif;
+    font-size: clamp(0.85rem, 2vw, 0.98rem);
+    line-height: 2.0;
+    color: var(--ink);
+    position: relative;
+    z-index: 1;
+    white-space: pre-wrap;
+  }
+
+  .letter-content em {
+    font-style: italic;
+    color: var(--deep-rose);
+  }
+
+  /* Special poem styling */
+  .poem-block {
+    background: linear-gradient(135deg, rgba(252,228,236,0.5), rgba(255,240,245,0.3));
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--ink-soft);
+    position: relative;
+    z-index: 1;
+    line-height: 1.9;
+  }
+
+  .poem-block::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(232,152,152,0.3);
+    position: absolute;
+    top: -5px;
+    left: 8px;
+    line-height: 1;
+  }
+
+  /* Opening page */
+  .opening-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 420px;
+    background: linear-gradient(135deg, #fff0f5, #fce4ec, #fff8f0);
+    border-radius: 4px 18px 18px 4px;
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .opening-page::before {
+    content: '🌸';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.06;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .opening-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--deep-rose);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .opening-hearts {
+    font-size: 1.5rem;
+    letter-spacing: 8px;
+    margin: 16px 0;
+  }
+
+  .opening-sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 0.95rem;
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  .opening-ribbon {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+    margin: 20px auto;
+  }
+
+  /* Navigation */
+  .nav-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    background: linear-gradient(to right, rgba(252,228,236,0.6), rgba(255,240,250,0.4));
+    border-top: 1px solid rgba(220,160,160,0.2);
+    position: relative;
+    z-index: 30;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border: 1.5px solid rgba(232,152,152,0.4);
+    border-radius: 30px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    color: var(--deep-rose);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(200,100,100,0.1);
+  }
+  .nav-btn:hover {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    box-shadow: 0 4px 14px rgba(200,100,100,0.2);
+    transform: translateY(-1px);
+  }
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .page-indicator {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(220,160,160,0.35);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .dot.active {
+    background: var(--rose);
+    transform: scale(1.3);
+  }
+
+  /* Sticker decorations */
+  .sticker {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 2;
+    animation: stickerWiggle 4s ease-in-out infinite;
+  }
+  @keyframes stickerWiggle {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  /* Bookmark ribbon */
+  .bookmark {
+    position: absolute;
+    top: 0;
+    right: 35px;
+    width: 20px;
+    height: 55px;
+    background: linear-gradient(to bottom, #ff8fab, #ffb3c6);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+    z-index: 5;
+    box-shadow: -2px 2px 8px rgba(200,100,150,0.2);
+  }
+
+  /* Washi tape strips */
+  .washi {
+    position: absolute;
+    height: 22px;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255,182,193,0.6),
+      rgba(255,182,193,0.6) 8px,
+      rgba(255,228,196,0.6) 8px,
+      rgba(255,228,196,0.6) 16px
+    );
+    border-radius: 2px;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Closing page */
+  .closing-deco {
+    text-align: center;
+    padding: 30px 0 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .closing-deco .big-heart {
+    font-size: 3rem;
+    animation: heartBeat 1.2s ease-in-out infinite;
+  }
+  @keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+  .closing-deco p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--deep-rose);
+    margin-top: 12px;
+  }
+  .closing-deco small {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 520px) {
+    .page { padding: 28px 24px 28px 36px; }
+    .cover-content { padding: 30px 28px; }
+    .nav-area { padding: 12px 16px; }
+    .nav-btn { padding: 7px 14px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-bg" id="petals"></div>
+
+<div class="title-area">
+  <h1>✨ A Letter for You ✨</h1>
+  <p>Click the diary to open your gift 🎀</p>
+</div>
+
+<div class="book-scene">
+  <div class="book">
+    <div class="diary" id="diary">
+
+      <!-- COVER PAGE -->
+      <div class="cover-page" id="coverPage" onclick="openDiary()">
+        <div class="spine-crease"></div>
+        <div class="cover-content">
+          <div class="cover-rose-top">🌹</div>
+          <div class="cover-title">Happy Birthday<br>Senorita</div>
+          <div class="cover-subtitle">A letter from the heart</div>
+          <div class="cover-divider"></div>
+          <div class="cover-lock">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 1C9.24 1 7 3.24 7 6v2H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2h-2V6c0-2.76-2.24-5-5-5zm0 13c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3-7H9V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2z"/>
+            </svg>
+          </div>
+          <div class="cover-click-hint">~ tap to open ~</div>
+        </div>
+      </div>
+
+      <!-- INNER DIARY (pages) -->
+      <div class="pages-container" id="pagesContainer" style="display:none;">
+
+        <div class="bookmark"></div>
+        <div class="washi" style="top: 18px; left: -10px; width: 90px; transform: rotate(-2deg);"></div>
+        <div class="washi" style="bottom: 60px; right: -5px; width: 70px; transform: rotate(1.5deg);"></div>
+
+        <!-- Page 0: Opening -->
+        <div class="page page-first active" id="p0">
+          <div class="opening-page">
+            <div style="font-size:2.2rem; animation: floatRose 3s ease-in-out infinite;">🎂</div>
+            <div class="opening-title">Happy 18th Birthday<br>Jaanu 🎀</div>
+            <div class="opening-ribbon"></div>
+            <div class="opening-hearts">🌸 💕 🌸</div>
+            <div class="opening-sub">
+              You're the first person I want to look at when I wake up, and the only one I want beside me always.<br><br>
+              This diary holds everything I feel for you. 🌹
+            </div>
+            <div style="margin-top:28px; font-family:'Dancing Script',cursive; font-size:1.1rem; color:var(--rose); opacity:0.8;">
+              Turn the pages... ✨
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 1 -->
+        <div class="page" id="p1">
+          <div class="sticker" style="top:18px; right:24px;">🌸</div>
+          <div class="sticker" style="bottom:80px; right:20px; animation-delay:-2s;">💗</div>
+          <div class="page-header">
+            <span class="page-date">📅 My Baby's Special Day</span>
+            <span class="page-deco">🎀</span>
+            <span class="page-number">Page 1</span>
+          </div>
+          <div class="letter-content">Happy birthday jaanuuuu it's my baby's 18th birthdayyyyyy yayayayayayayay I am so happy mera bebu, you know what, you are the best thing that has happened to me till now and I love you so much.
+
+So I was saying that mera bacha, as I said, you are the best thing. But I forgot to mention you are also the most beautiful girl I have ever seen, and you are so kind, generous, cutie pie. And the biggest thing is that you love me and support me like no one ever did.</div>
+          <div class="poem-block">In the situations where my parents even think that I can't do anything, you were there for me, with me and it makes me feel very emotional cause no one ever did anything for me, but you did.</div>
+          <div class="letter-content">Everyday, even the days we have huge fights, I love you exactly like the days we are all cute and lovey dovey.</div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page" id="p2">
+          <div class="sticker" style="top:20px; right:20px; font-size:1.6rem;">🌷</div>
+          <div class="page-header">
+            <span class="page-date">🌷 You are my motivation</span>
+            <span class="page-deco">✨</span>
+            <span class="page-number">Page 2</span>
+          </div>
+          <div class="letter-content">I wanted ki hum tere se mile tere bday pe but ye na hi tere liye possible hai na mere liye. And you are the first person who wants me to be better, not someone who just wants me to change.
+
+You are my motivation jaanu, and trust me when I say that I will do anything for you, make you happy and give you a great life. I really mean all of that.
+
+And remember, no one can ever love you more than I do babee. I want hum dono aise hi ek dusre ko pyaar karte hai and ek dusre ke saath loyal rahe. Mwahhhhhhh.
+
+I know that I can and I will do everything that is possible for my little princess. I hope we go to the same college and be with each other as much as we can and ye jitna din nhi mil rhe hai, wo sabka kami pura ho jaye.</div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page" id="p3">
+          <div class="sticker" style="top:16px; right:22px;">💌</div>
+          <div class="sticker" style="bottom:85px; left:50px; font-size:1rem; animation-delay:-1s;">🌸</div>
+          <div class="page-header">
+            <span class="page-date">💭 What I feel for you</span>
+            <span class="page-deco">🌸</span>
+            <span class="page-number">Page 3</span>
+          </div>
+          <div class="letter-content">I can't explain what I feel for you sweetheart, like I always try to say what I feel when you love me, touch me and specially talk to me. Everyday is a special day to me because you exist and we talk to each other. This makes life so much easy and a little peaceful.
+
+There are some lines that perfectly define you, baby</div>
+          <div class="poem-block">You are my April, calm and bright,
+A touch of spring after winter's fight.
+
+You are the storm I walk into willingly,
+The fire I touch without fear of the burn.
+You live in the spaces between my thoughts,
+Where reason ends and longing begins.</div>
+          <div class="letter-content">Please don't ever get tired of me no matter what the situation is. I am learning sweetheart, for you, for us, and for our future.</div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page" id="p4">
+          <div class="sticker" style="top:18px; right:20px;">🎀</div>
+          <div class="page-header">
+            <span class="page-date">🌟 Together we win</span>
+            <span class="page-deco">💕</span>
+            <span class="page-number">Page 4</span>
+          </div>
+          <div class="letter-content">You know there are many things, like literally many things, that seem very hard when you do them alone. And yeah, in the future bhi aayega aisa. I just want to say that hum dono saath mil kr harr chiz ko easily win krenge okkkk baby?
+
+Abhi bhot kuch hai, exams wagera, but I know you can and you will and I am with you.
+
+We together will make the life that we both never want to escape from. Okay?
+
+Asking me if I love you would be an understatement. I am <em>dangerously in love with you.</em> A love that unravels my composure, steals the air from my lungs in your absence.</div>
+          <div class="poem-block">You are not merely someone I adore. You are the gravity that holds me. The ache in my chest when you are gone. The reason silence feels too loud and nights feel incomplete.</div>
+          <div class="letter-content">To love you is to surrender willingly, to breathe only when she is near.</div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page" id="p5">
+          <div class="sticker" style="top:16px; right:22px;">💍</div>
+          <div class="page-header">
+            <span class="page-date">💍 I wanna marry you</span>
+            <span class="page-deco">🌹</span>
+            <span class="page-number">Page 5</span>
+          </div>
+          <div class="letter-content">I wanna marry you, because you're the first person I want to look at when I wake up in the morning and the only one I want to kiss goodnight.
+
+From the first time I saw these hands, I couldn't imagine not being able to hold them. Your touch brings me comfort and your presence fills me with peace.
+
+There's a sense of completeness when I'm with you that I've never felt before. Every moment we spend together only strengthens my desire to build a life with you.
+
+We've shared laughter, faced challenges, and grown together in ways I never thought possible. You have become my confidant, my rock, and my best friend.
+
+The love and respect we have for each other make me certain that we can overcome anything life throws at us. No matter what the condition will be or how annoying we make each other feel, <em>I will never regret my decision of choosing you as my partner baby.</em>
+
+We will continue loving and choosing each other every single day.</div>
+        </div>
+
+        <!-- Page 6 -->
+        <div class="page" id="p6">
+          <div class="sticker" style="top:18px; right:20px;">🐺</div>
+          <div class="sticker" style="bottom:90px; right:18px; font-size:1rem; animation-delay:-3s;">💖</div>
+          <div class="page-header">
+            <span class="page-date">🐺 I wolf you so much</span>
+            <span class="page-deco">💗</span>
+            <span class="page-number">Page 6</span>
+          </div>
+          <div class="letter-content">Jaanu, you are the only one jiske saamne hum ro paate hai, cause you made me feel safe like no one did. And you don't know how much that means to me.
+
+I wanna say I wolffff youuuu sweetheart and I hope we stay together.
+
+And the most important thing sweetu, I wolf you... I wolff youuu so much for being born.
+
+You don't just look pretty. <em>Your presence and aura are pretty.</em> The way you speak is pretty. Your mind, soul, heart are pretty. There's poetry in the way you exist. And when you are in divine alignment, there is no competition.</div>
+          <div class="poem-block">I wish hum dono same college jaa krke ye 4 saal happily together manaye and build krke ek dusre ko ache se.</div>
+          <div class="letter-content">i love you i love you i love you, i love that there will still be more of you to meet next month, next year, in all the tomorrows and tuesdays and mornings we get.</div>
+        </div>
+
+        <!-- Page 7 -->
+        <div class="page" id="p7">
+          <div class="sticker" style="top:18px; right:20px;">🌌</div>
+          <div class="page-header">
+            <span class="page-date">🌌 Every single universe</span>
+            <span class="page-deco">✨</span>
+            <span class="page-number">Page 7</span>
+          </div>
+          <div class="letter-content">i love that you are not finished. i love that i am not either. And i love most of all that we get to be there for each other through it.
+
+You are my fav and will be my fav forever sweetheart.
+
+Teko pata hai, meko ek lyrics dikha tha and wo tere pe perfectly suit krta tha</div>
+          <div class="poem-block">I think I'd love you in every single universe. My hands just know yours too well. I've memorized your touch in every inch of your skin. In every life, we'd find each other again and again.
+
+If you were a flower, I'd be a bee. If I was a fish I'd be the salt in the sea. You're always right with me wherever I am, on the beach, I see you in every grain of sand.
+
+That beach stretches for miles and I walk for days. I'd study the floor to love you in all sorts of ways. I'd count every grain of sand for you if that's what you wanted. And if you were a ghost, then I pray my house was haunted.</div>
+        </div>
+
+        <!-- Page 8: Closing -->
+        <div class="page" id="p8">
+          <div class="sticker" style="top:18px; right:20px;">🌹</div>
+          <div class="page-header">
+            <span class="page-date">💌 Forever yours</span>
+            <span class="page-deco">🎀</span>
+            <span class="page-number">The End 🌸</span>
+          </div>
+          <div class="letter-content">Aur ek aur baat
+
+<em>What is the point of the whole garden, if my favorite flower is not there?</em>
+
+I know I can build a perfect life on paper, the career, the money, the house, the car, everything. But without you, they mean nothing to me.
+
+Cause truly, <em>you are the only thing I want with my whole heart.</em>
+
+You came into my life and made me believe that the girl I always dreamt of actually exists. And you are exactly her.</div>
+          <div class="closing-deco">
+            <div class="big-heart">💗</div>
+            <p>I wolf you, Senorita</p>
+            <div style="margin: 14px 0 6px;">🌸 🌹 🌸</div>
+            <small>Happy 18th Birthday — your biggest fan, always 🎀</small>
+          </div>
+        </div>
+
+      </div><!-- end pages-container -->
+
+      <!-- Navigation -->
+      <div class="nav-area" id="navArea" style="display:none;">
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Prev</button>
+        <div class="page-indicator" id="pageIndicator"></div>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+      </div>
+
+    </div><!-- end diary -->
+  </div><!-- end book -->
+</div><!-- end book-scene -->
+
+<script>
+  // Floating petals
+  const petalContainer = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      animation-duration: ${5 + Math.random() * 8}s;
+      animation-delay: ${Math.random() * 8}s;
+      width: ${8 + Math.random() * 10}px;
+      height: ${10 + Math.random() * 14}px;
+      opacity: ${0.3 + Math.random() * 0.5};
+    `;
+    petalContainer.appendChild(p);
+  }
+
+  // Diary state
+  const totalPages = 9; // 0 to 8
+  let currentPage = 0;
+  let diaryOpen = false;
+
+  function openDiary() {
+    if (diaryOpen) return;
+    diaryOpen = true;
+    const cover = document.getElementById('coverPage');
+    cover.classList.add('flipped');
+    setTimeout(() => {
+      cover.style.display = 'none';
+      document.getElementById('pagesContainer').style.display = 'block';
+      document.getElementById('navArea').style.display = 'flex';
+      buildDots();
+      updatePage();
+    }, 700);
+  }
+
+  function buildDots() {
+    const ind = document.getElementById('pageIndicator');
+    ind.innerHTML = '';
+    for (let i = 0; i < totalPages; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goToPage(i);
+      ind.appendChild(d);
+    }
+  }
+
+  function goToPage(n) {
+    document.getElementById('p' + currentPage).classList.remove('active');
+    currentPage = n;
+    updatePage();
+  }
+
+  function changePage(dir) {
+    const next = currentPage + dir;
+    if (next < 0 || next >= totalPages) return;
+    document.getElementById('p' + currentPage).classList.remove('active');
+    currentPage = next;
+    updatePage();
+  }
+
+  function updatePage() {
+    document.getElementById('p' + currentPage).classList.add('active');
+    document.getElementById('prevBtn').disabled = currentPage === 0;
+    document.getElementById('nextBtn').disabled = currentPage === totalPages - 1;
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentPage);
+    });
+  }
+</script>
+</body>
+</html>
